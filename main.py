@@ -141,6 +141,7 @@ def extract_video_info(url: str) -> dict:
         "no_warnings": True,
         "noplaylist": True,
         "cookiefile": cookie_path,
+        "extractor_args": {"youtube": {"player_client": ["web_safari", "web_embedded", "-tv_downgraded"]}},
         "format": (
             "bestaudio[ext=m4a]/"
             "bestaudio[acodec^=mp4a]/"

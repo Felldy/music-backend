@@ -130,19 +130,12 @@ def extract_video_info(url: str) -> dict:
     it is generally compatible with iOS Safari.
     """
 
-    import shutil
-    cookie_path = None
-    if os.path.exists("/etc/secrets/cookies.txt"):
-        shutil.copy("/etc/secrets/cookies.txt", "/tmp/cookies.txt")
-        cookie_path = "/tmp/cookies.txt"
 
     options = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
-        "cookiefile": cookie_path,
-        "extractor_args": {"youtube": {"player_client": ["web_safari"]}},
-        "format": "bestaudio/best",
+        "format": "bestaudio[ext=m4a]/bestaudio/best",
         "extract_flat": False,
         "socket_timeout": 20,
         "retries": 2,

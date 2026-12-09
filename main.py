@@ -143,7 +143,7 @@ def extract_video_info(url: str) -> dict:
         "no_warnings": True,
         "noplaylist": True,
         "cookiefile": cookie_path,
-        "format": "bestaudio[ext=m4a]/bestaudio/best",
+        "format": "best",
         "extract_flat": False,
         "socket_timeout": 20,
         "retries": 2,

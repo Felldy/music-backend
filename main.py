@@ -131,10 +131,18 @@ def extract_video_info(url: str) -> dict:
     """
 
 
+    cookie_path = None
+    cookies_env = os.environ.get("YOUTUBE_COOKIES")
+    if cookies_env:
+        with open("/tmp/cookies.txt", "w", encoding="utf-8") as f:
+            f.write(cookies_env)
+        cookie_path = "/tmp/cookies.txt"
+
     options = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "cookiefile": cookie_path,
         "format": "bestaudio[ext=m4a]/bestaudio/best",
         "extract_flat": False,
         "socket_timeout": 20,

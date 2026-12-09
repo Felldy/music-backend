@@ -134,6 +134,7 @@ def extract_video_info(url: str) -> dict:
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "extractor_args": {"youtube": {"player_client": ["android", "ios"]}},
         "format": (
             "bestaudio[ext=m4a]/"
             "bestaudio[acodec^=mp4a]/"

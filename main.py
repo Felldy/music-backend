@@ -141,7 +141,7 @@ def extract_video_info(url: str) -> dict:
         "no_warnings": True,
         "noplaylist": True,
         "cookiefile": cookie_path,
-        "extractor_args": {"youtube": {"player_client": ["tv"]}},
+        "extractor_args": {"youtube": {"player_client": ["web_embedded"]}},
         "format": "bestaudio/best",
         "extract_flat": False,
         "socket_timeout": 20,

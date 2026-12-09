@@ -318,7 +318,15 @@ async def stream_audio(
     - iOS Safari seeking
     """
 
-    info = await get_video_info(url)
+    import time
+    if not hasattr(app.state, "audio_cache"):
+        app.state.audio_cache = {}
+    cached = app.state.audio_cache.get(url)
+    if cached and time.time() - cached[0] < 7200:
+        info = cached[1]
+    else:
+        info = await get_video_info(url)
+        app.state.audio_cache[url] = (time.time(), info)
 
     audio_url = info["audio_url"]
 

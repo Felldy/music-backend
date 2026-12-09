@@ -1,5 +1,5 @@
 fastapi>=0.115.0,<1.0.0
 uvicorn[standard]>=0.30.0
-yt-dlp>=2025.1.0
+yt-dlp[default] @ https://github.com/yt-dlp/yt-dlp/archive/master.tar.gz
 httpx>=0.27.0
 deno

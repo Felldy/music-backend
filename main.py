@@ -134,6 +134,7 @@ def extract_video_info(url: str) -> dict:
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "cookiefile": "/etc/secrets/cookies.txt" if os.path.exists("/etc/secrets/cookies.txt") else ("cookies.txt" if os.path.exists("cookies.txt") else None),
         "extractor_args": {"youtube": {"player_client": ["android", "ios"]}},
         "format": (
             "bestaudio[ext=m4a]/"
